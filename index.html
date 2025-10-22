@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarı Kırmızılı Haberler - Galatasaray'ın Kalbi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Genel stil ve font ayarları */
+        :root {
+            --sari: #FFCD00; /* Galatasaray Sarı */
+            --kirmizi: #E2001A; /* Galatasaray Kırmızı */
+            --koyu: #1A1A1A; /* Koyu Arka Plan */
+            --acik: #F4F4F9; /* Açık Arka Plan */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--acik);
+            color: var(--koyu);
+        }
+        /* Özel Tailwind renklerini tanımlama */
+        .bg-sari { background-color: var(--sari); }
+        .text-sari { color: var(--sari); }
+        .bg-kirmizi { background-color: var(--kirmizi); }
+        .text-kirmizi { color: var(--kirmizi); }
+        .border-kirmizi { border-color: var(--kirmizi); }
+
+        /* Aslan Logosu için SVG stili */
+        .aslan-logo path {
+            fill: var(--sari);
+        }
+
+        /* Haber Kartları Hover Efekti */
+        .haber-karti {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .haber-karti:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- Ana Konteyner -->
+    <div id="app-container" class="max-w-7xl mx-auto">
+
+        <!-- Başlık ve Navigasyon (Header) -->
+        <header class="bg-kirmizi shadow-lg sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+                <!-- Logo Alanı -->
+                <div class="flex-shrink-0 flex items-center space-x-2">
+                    <!-- Aslan Logosu (SVG) -->
+                    <svg class="aslan-logo w-8 h-8 md:w-10 md:h-10 transform hover:scale-110 transition duration-300" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.9969 13.9213C12.0163 13.9103 12.036 13.9011 12.0561 13.8938C12.0296 13.9038 12.0034 13.9136 11.9775 13.923C11.9836 13.923 11.9897 13.923 11.9958 13.923C11.996 13.9223 11.9963 13.9217 11.9969 13.9213ZM20.8906 13.0694L18.7303 9.49756L20.597 8.35639C20.6548 8.31952 20.6698 8.24124 20.6276 8.18844L17.5181 4.35416C17.4759 4.30136 17.3971 4.29831 17.3458 4.34914L15.4807 6.30511L13.5676 5.8942C13.5676 5.8942 12.285 5.66669 11.9958 6.00001C11.9958 6.00001 11.7067 5.66669 10.424 5.8942L8.51093 6.30511L6.64585 4.34914C6.59452 4.29831 6.51574 4.30136 6.47353 4.35416L3.36402 8.18844C3.32181 8.24124 3.33681 8.31952 3.39462 8.35639L5.26127 9.49756L3.10099 13.0694C3.06282 13.132 3.09033 13.212 3.1554 13.2505L11.7583 18.2327C11.8904 18.3106 12.1039 18.3106 12.2359 18.2327L20.8388 13.2505C20.9039 13.212 20.9314 13.132 20.8932 13.0694Z" stroke="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1 class="text-xl md:text-2xl font-extrabold text-sari uppercase tracking-wide">
+                        SARI KIRMIZILI HABERLER
+                    </h1>
+                </div>
+
+                <!-- Navigasyon Menüsü -->
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-6">
+                        <li><a href="#ana-sayfa" class="text-sari hover:text-white font-semibold transition duration-200">ANA SAYFA</a></li>
+                        <li><a href="#futbol" class="text-sari hover:text-white font-semibold transition duration-200">FUTBOL</a></li>
+                        <li><a href="#basketbol" class="text-sari hover:text-white font-semibold transition duration-200">BASKETBOL</a></li>
+                        <li><a href="#transfer" class="text-sari hover:text-white font-semibold transition duration-200">TRANSFER</a></li>
+                        <li><a href="#analiz" class="text-sari hover:text-white font-semibold transition duration-200">ANALİZ</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobil Menü Butonu -->
+                <button id="menu-button" class="md:hidden p-2 text-sari hover:text-white transition duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobil Menü Açılır Alanı -->
+            <div id="mobile-menu" class="hidden md:hidden bg-kirmizi pb-4 transition-all duration-300">
+                <a href="#ana-sayfa" class="block text-sari px-4 py-2 hover:bg-red-700">ANA SAYFA</a>
+                <a href="#futbol" class="block text-sari px-4 py-2 hover:bg-red-700">FUTBOL</a>
+                <a href="#basketbol" class="block text-sari px-4 py-2 hover:bg-red-700">BASKETBOL</a>
+                <a href="#transfer" class="block text-sari px-4 py-2 hover:bg-red-700">TRANSFER</a>
+                <a href="#analiz" class="block text-sari px-4 py-2 hover:bg-red-700">ANALİZ</a>
+            </div>
+        </header>
+
+        <!-- Firebase Durum ve Yönetici Butonları (Haber sitesi için üst bilgi) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center bg-gray-100 border-b border-sari/50">
+            <div class="text-xs font-medium text-koyu/80">
+                Veritabanı Durumu: <span id="firebase-status" class="font-bold text-kirmizi">Bağlanıyor...</span>
+            </div>
+            <div id="admin-actions" class="hidden">
+                <button onclick="addSampleNews()" class="bg-sari text-koyu text-xs font-semibold px-3 py-1 rounded-full hover:bg-yellow-500 transition duration-200">
+                    Örnek Haber Ekle (Admin)
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Hoş Geldiniz Mesajı (Modal/Bildirim Kutusu) -->
+        <div id="bildirim-kutusu" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-20 hidden">
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-2xl max-w-sm mx-4 transform transition-all duration-500 scale-100 border-4 border-kirmizi">
+                <h3 class="text-2xl font-bold mb-3 text-kirmizi flex items-center">
+                    <span class="mr-2">🦁</span> Hoş Geldiniz!
+                </h3>
+                <p class="text-gray-700">
+                    Galatasaray'ın en güncel ve en coşkulu haberlerini bulabileceğiniz, sarı kırmızı ruhuyla donatılmış sitemize adım attınız. Keyifli okumalar!
+                </p>
+                <button id="kapat-bildirim" class="mt-4 w-full bg-sari text-koyu font-bold py-2 rounded-lg hover:bg-yellow-500 transition duration-300 shadow-md">
+                    Tamamdır, Başlayalım!
+                </button>
+            </div>
+        </div>
+
+        <!-- Ana İçerik Alanı -->
+        <main class="p-4 md:p-8">
+
+            <!-- Öne Çıkan Manşet Alanı (Statik Mock İçerik) -->
+            <section id="one-cikan-manset" class="mb-12">
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden border-b-4 border-kirmizi transition-all duration-500 haber-karti">
+                    <div class="grid md:grid-cols-2">
+                        <!-- Manşet Görseli -->
+                        <div class="h-64 md:h-96 relative">
+                            <img src="https://placehold.co/800x600/FFCD00/E2001A?text=BÜYÜK+MANŞET+GÖRSELİ" 
+                                alt="Galatasaray ruhunu yansıtan öne çıkan manşet görseli" 
+                                class="w-full h-full object-cover">
+                            <!-- Kırmızı Şerit Efekti -->
+                            <div class="absolute inset-0 bg-kirmizi opacity-20"></div>
+                        </div>
+                        
+                        <!-- Manşet Metni -->
+                        <div class="p-6 md:p-10 flex flex-col justify-center bg-sari text-koyu">
+                            <span class="text-xs font-bold uppercase mb-2 text-kirmizi">SON DAKİKA</span>
+                            <h2 class="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
+                                ASLAN ZİRVEDE! Rakiplerine Göz Açtırmayan Muhteşem Performans!
+                            </h2>
+                            <p class="text-lg mb-6 line-clamp-3">
+                                Florya'da nefesler tutuldu! Yıldız transfer, takımın kimyasını tamamen değiştirdi ve Galatasaray, ligdeki liderlik koltuğunu sağlamlaştırdı. Detaylar içeride...
+                            </p>
+                            <a href="#" class="inline-block bg-kirmizi text-sari font-bold px-6 py-3 rounded-full shadow-lg hover:bg-red-700 transition duration-300 self-start">
+                                Haberin Devamı 
+                                <span class="ml-1 base">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Haber Kategorileri ve Yan Bar (Sidebar) -->
+            <section id="haber-akisi" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Ana Haber Akışı (Sol ve Orta Kolon) -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <h3 class="text-3xl font-bold text-koyu border-b-4 border-sari pb-2 uppercase" id="futbol">GÜNCEL HABERLER</h3>
+
+                    <!-- Haber Kartları Gridi - Burası Firestore'dan gelen verilerle dolacak -->
+                    <div id="news-grid-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="col-span-full text-center py-10 text-gray-400">Haberler Yükleniyor...</div>
+                    </div>
+                </div>
+
+                <!-- Yan Bar (Sidebar) - Öne Çıkanlar ve Analizler (Statik Mock İçerik) -->
+                <aside class="lg:col-span-1 space-y-8">
+                    
+                    <!-- En Çok Okunanlar Bölümü -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-sari">
+                        <h4 class="text-2xl font-bold text-kirmizi mb-4 border-b pb-2">EN ÇOK OKUNANLAR</h4>
+                        <ul class="space-y-4">
+                            <!-- Popüler Haber 1 -->
+                            <li class="border-b last:border-b-0 pb-3">
+                                <a href="#" class="text-gray-700 hover:text-kirmizi font-medium transition duration-200 block">
+                                    <span class="text-sari font-extrabold mr-2">1.</span> Ozan Kabak'tan Geri Dönüş Sinyali!
+                                </a>
+                            </li>
+                            <!-- Popüler Haber 2 -->
+                            <li class="border-b last:border-b-0 pb-3">
+                                <a href="#" class="text-gray-700 hover:text-kirmizi font-medium transition duration-200 block">
+                                    <span class="text-sari font-extrabold mr-2">2.</span> Okan Buruk'tan Dev Derbi Öncesi Taktik Değişikliği
+                                </a>
+                            </li>
+                            <!-- Popüler Haber 3 -->
+                            <li class="border-b last:border-b-0 pb-3">
+                                <a href="#" class="text-gray-700 hover:text-kirmizi font-medium transition duration-200 block">
+                                    <span class="text-sari font-extrabold mr-2">3.</span> Kadın Basketbol Takımımızdan Tarihi Galibiyet Serisi
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Analiz ve Köşe Yazıları Bölümü -->
+                    <div class="bg-kirmizi p-6 rounded-xl shadow-lg text-white" id="analiz">
+                        <h4 class="text-2xl font-bold text-sari mb-4 border-b-2 border-sari pb-2">KÖŞE ANALİZİ</h4>
+                        <div class="space-y-4">
+                            <div class="bg-red-700 p-4 rounded-lg">
+                                <span class="text-xs font-light block mb-1 opacity-80">Yazar: Ali Sami</span>
+                                <a href="#" class="text-lg font-semibold hover:text-sari transition duration-200 block">
+                                    "Zamanın Ruhunu Yakalamak: Bu Takımın Farkı Ne?"
+                                </a>
+                            </div>
+                            <div class="bg-red-700 p-4 rounded-lg">
+                                <span class="text-xs font-light block mb-1 opacity-80">Yazar: Aslan Pençesi</span>
+                                <a href="#" class="text-lg font-semibold hover:text-sari transition duration-200 block">
+                                    "Yeni Sistemde Kerem'in Rolü ve Etkisi"
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-koyu mt-12 p-8 text-center">
+            <div class="max-w-7xl mx-auto">
+                <p class="text-sari text-lg font-bold mb-2">SARI KIRMIZILI HABERLER</p>
+                <p class="text-gray-400 text-sm">
+                    © 2024 Tüm Hakları Saklıdır. Galatasaray coşkusuyla hazırlanmıştır.
+                </p>
+                <div class="mt-4 space-x-4">
+                    <a href="#" class="text-sari hover:text-kirmizi transition duration-200 text-sm">Gizlilik Politikası</a>
+                    <a href="#" class="text-sari hover:text-kirmizi transition duration-200 text-sm">İletişim</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, query, addDoc, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        // getAnalytics'i sildik, çünkü şu anda kullanılmıyor ve ek bir CDN/import gerektiriyor.
+
+        // Global Firebase instances and references
+        let db;
+        let auth;
+        let userId;
+        let newsCollectionRef;
+
+        // --- HARİCİ YEDEK YAPILANDIRMA (Kullanıcının Sağladığı) ---
+        // Bu yapılandırma, sadece Canvas ortam değişkenleri mevcut değilse (yerel çalıştırma durumları gibi) kullanılır.
+        const EXTERNAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCbQ7aJjKKdBpptC5-94WcoxMrCnMYGmpY",
+            authDomain: "sarikirmizili-haber.firebaseapp.com",
+            projectId: "sarikirmizili-haber",
+            storageBucket: "sarikirmizili-haber.firebasestorage.app",
+            messagingSenderId: "540185458798",
+            appId: "1:540185458798:web:f90dbcda1de254feea4e7f",
+            measurementId: "G-HGQERLR7LK"
+        };
+        // --- HARİCİ YEDEK YAPILANDIRMA SONU ---
+
+
+        // MANDATORY Global Variables
+        // __app_id, koleksiyon yolunu oluşturmak için her zaman gereklidir.
+        const appId = typeof __app_id !== 'undefined' ? __app_id : EXTERNAL_FIREBASE_CONFIG.projectId || 'default-app-id';
+        
+        // Firebase yapılandırmasını kontrol ederek almaya çalış
+        let firebaseConfig = null;
+        if (typeof __firebase_config !== 'undefined') {
+            try {
+                firebaseConfig = JSON.parse(__firebase_config);
+            } catch (e) {
+                console.error("Firebase config JSON ayrıştırma hatası, yedek kullanılıyor:", e);
+                firebaseConfig = EXTERNAL_FIREBASE_CONFIG;
+            }
+        } else {
+            // Ortam değişkeni yoksa harici yapılandırmayı kullan
+            firebaseConfig = EXTERNAL_FIREBASE_CONFIG;
+        }
+
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Firestore path definition for public data
+        // Koleksiyon yolu, Canvas kurallarına göre appId'ye bağlıdır.
+        const NEWS_PATH = `/artifacts/${appId}/public/data/news_articles`;
+
+        // --- Firebase Initialization and Authentication ---
+        async function initFirebase() {
+            const statusElement = document.getElementById('firebase-status');
+            
+            if (!firebaseConfig || !firebaseConfig.apiKey) {
+                console.error("Firebase config is missing or invalid.");
+                statusElement.textContent = "Hata: Firebase Yapılandırması Eksik.";
+                statusElement.classList.add('text-red-500');
+                return;
+            }
+            
+            statusElement.textContent = "Bağlanıyor...";
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('Debug'); 
+
+                // Kalıcılığı ayarlama
+                await setPersistence(auth, browserLocalPersistence);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                userId = auth.currentUser?.uid || 'anonymous';
+                console.log("Firebase initialized. User ID:", userId);
+                console.log("Firestore Collection Path:", NEWS_PATH);
+
+                // Set up collection reference
+                newsCollectionRef = collection(db, NEWS_PATH);
+                
+                // Start listening for news updates
+                listenForNews();
+                
+                statusElement.textContent = `Bağlandı - Kullanıcı: ${userId.substring(0, 8)}...`;
+                statusElement.classList.remove('text-kirmizi', 'text-red-500');
+                statusElement.classList.add('text-green-600'); 
+                document.getElementById('admin-actions').classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Firebase başlatma/kimlik doğrulama hatası:", error);
+                statusElement.textContent = `Hata: ${error.code || "Bilinmeyen Hata"}`;
+                statusElement.classList.remove('text-kirmizi');
+                statusElement.classList.add('text-red-500');
+            }
+        }
+
+        // --- Data Management Functions (Fetch/Listen) ---
+
+        // Haber kartlarını DOM'a render eder.
+        function renderNews(newsItems) {
+            const container = document.getElementById('news-grid-container');
+            container.innerHTML = ''; // Mevcut içeriği temizle
+
+            if (newsItems.length === 0) {
+                container.innerHTML = '<p class="text-center text-xl text-gray-500 col-span-full py-10">Henüz haber bulunmamaktadır. Yönetici, örnek haber ekleyebilir.</p>';
+                return;
+            }
+
+            newsItems.forEach(item => {
+                // Tarihi güvenli bir şekilde formatlama
+                const dateString = item.createdAt instanceof Date 
+                    ? item.createdAt.toLocaleDateString('tr-TR') 
+                    : new Date().toLocaleDateString('tr-TR');
+
+                const cardHtml = `
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 haber-karti">
+                        <img src="${item.imageUrl}" alt="${item.title}" onerror="this.onerror=null; this.src='https://placehold.co/600x400/E2001A/FFCD00?text=HABER+GÖRSELİ';" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <span class="text-sm font-semibold text-kirmizi uppercase">${item.category}</span>
+                            <h4 class="text-xl font-bold text-gray-800 mt-1 mb-3 hover:text-kirmizi transition duration-200">
+                                ${item.title}
+                            </h4>
+                            <p class="text-gray-600 text-sm line-clamp-2">
+                                ${item.summary}
+                            </p>
+                            <span class="mt-4 text-gray-400 text-xs inline-block">${dateString}</span>
+                            <a href="#" class="float-right text-kirmizi hover:text-sari font-semibold text-sm inline-block">
+                                Oku <span class="ml-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        // Firestore'dan gerçek zamanlı güncellemeleri dinler.
+        function listenForNews() {
+            if (!newsCollectionRef) return;
+            
+            const newsQuery = query(newsCollectionRef); // Tüm belgeleri al
+
+            onSnapshot(newsQuery, (snapshot) => {
+                const newsItems = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    newsItems.push({ 
+                        id: doc.id, 
+                        title: data.title,
+                        summary: data.summary,
+                        category: data.category,
+                        imageUrl: data.imageUrl,
+                        // Firestore Timestamp objesini JS Date objesine çevir
+                        createdAt: data.createdAt && data.createdAt.toDate ? data.createdAt.toDate() : new Date() 
+                    });
+                });
+
+                // En yeni haberler en başta olacak şekilde bellekte sırala
+                newsItems.sort((a, b) => b.createdAt - a.createdAt);
+
+                renderNews(newsItems);
+
+            }, (error) => {
+                console.error("Firestore dinleme hatası:", error);
+                document.getElementById('news-grid-container').innerHTML = 
+                    '<p class="text-center text-xl text-red-500 col-span-full py-10">Haberler yüklenirken bir hata oluştu.</p>';
+            });
+        }
+
+        // --- Admin Function (Örnek Data Ekleme) ---
+        window.addSampleNews = async function() {
+            if (!db || !newsCollectionRef) {
+                console.error('Firebase henüz hazır değil.');
+                // Custom alert yerine mesaj kutusu
+                const statusElement = document.getElementById('firebase-status');
+                statusElement.textContent = "Hata: Veritabanı Hazır Değil!";
+                statusElement.classList.remove('text-kirmizi');
+                statusElement.classList.add('text-red-500');
+                return;
+            }
+
+            const sampleNews = [
+                { 
+                    title: "ICARDI İMZAYI ATIYOR! Yeni Sözleşmede Çarpıcı Detaylar", 
+                    summary: "Arjantinli yıldız, Florya'da kalma kararını verdi. Yönetimle yapılan son görüşmede tüm pürüzler giderildi. Detaylar sitemizde!", 
+                    category: "Transfer",
+                    imageUrl: "https://placehold.co/600x400/FFCD00/E2001A?text=ICARDI+IMZA",
+                },
+                { 
+                    title: "Şampiyonlar Ligi'nde Rakipler Belli Oldu! Zorlu Kura", 
+                    summary: "Temsilcimiz Galatasaray'ın Şampiyonlar Ligi'ndeki rakipleri çekilen kura sonucunda belli oldu. Zorlu gruplarda kimlerle karşılaşacağız?", 
+                    category: "Futbol",
+                    imageUrl: "https://placehold.co/600x400/E2001A/FFCD00?text=ŞAMPİYONLAR+LİGİ",
+                },
+                { 
+                    title: "Pota'nın Kraliçeleri Seride 2-0 Önde!", 
+                    summary: "Kadın basketbol takımımız final serisinde rakiplerine şans tanımıyor. Serinin üçüncü maçı için heyecan dorukta.", 
+                    category: "Basketbol",
+                    imageUrl: "https://placehold.co/600x400/FFCD00/E2001A?text=BASKETBOL+SERİSİ",
+                }
+            ];
+
+            try {
+                const promises = sampleNews.map(news => 
+                    addDoc(newsCollectionRef, {
+                        ...news,
+                        createdAt: serverTimestamp(), // Sunucu zaman damgası kullan
+                        authorId: userId,
+                    })
+                );
+                await Promise.all(promises);
+                console.log("Örnek haberler başarıyla eklendi!");
+            } catch (e) {
+                console.error("Örnek haber eklenirken hata oluştu: ", e);
+            }
+        }
+
+        // --- DOM ve Ekstra İşlevler ---
+
+        // Diğer DOMContentLoaded işlevleri (Menü ve Bildirim)
+        document.addEventListener('DOMContentLoaded', () => {
+            initFirebase(); // Firebase başlatma
+
+            // 1. Mobil Menü Toggle İşlevi
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // 2. Hoş Geldiniz Bildirimi İşlevi
+            const bildirimKutusu = document.getElementById('bildirim-kutusu');
+            const kapatButton = document.getElementById('kapat-bildirim');
+            
+            const isDismissed = sessionStorage.getItem('skh_bildirim_gosterildi');
+            
+            if (!isDismissed) {
+                setTimeout(() => {
+                    bildirimKutusu.classList.remove('hidden');
+                }, 1000);
+            }
+
+            kapatButton.addEventListener('click', () => {
+                bildirimKutusu.classList.add('hidden');
+                sessionStorage.setItem('skh_bildirim_gosterildi', 'true');
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !bildirimKutusu.classList.contains('hidden')) {
+                    kapatButton.click();
+                }
+            });
+
+            // 3. Basit Scroll Animasyonu (Menüden tıklama için)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    
+                    // Geçersiz selector hatalarını önlemek için kontrol
+                    if (targetId === '#') {
+                        return;
+                    }
+
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Mobil menüyü kapat (sadece mobil menü açıksa)
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
